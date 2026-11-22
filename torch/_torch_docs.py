@@ -13702,6 +13702,40 @@ Examples::
 """,
 )
 
+
+add_docstr(
+    torch.repeat,
+    r"""
+repeat(input, repeats) -> Tensor
+
+Repeats this tensor along the specified dimensions.
+
+Unlike :meth:`~Tensor.expand`, this function copies the tensor's data.
+
+.. warning::
+
+    :meth:`~Tensor.repeat` behaves differently from
+    `numpy.repeat <https://numpy.org/doc/stable/reference/generated/numpy.repeat.html>`_,
+    but is more similar to
+    `numpy.tile <https://numpy.org/doc/stable/reference/generated/numpy.tile.html>`_.
+    For the operator similar to `numpy.repeat`, see :func:`torch.repeat_interleave`.
+
+Args:
+    repeat (torch.Size, int..., tuple of int or list of int): The number of times to repeat this tensor along each dimension
+
+Example::
+
+    >>> x = torch.tensor([1, 2, 3])
+    >>> torch.repeat(x, (4, 2))
+    tensor([[ 1,  2,  3,  1,  2,  3],
+            [ 1,  2,  3,  1,  2,  3],
+            [ 1,  2,  3,  1,  2,  3],
+            [ 1,  2,  3,  1,  2,  3]])
+    >>> x.repeat(4, 2, 1).size()
+    torch.Size([4, 2, 3])
+""",
+)
+
 add_docstr(
     torch.repeat_interleave,
     r"""

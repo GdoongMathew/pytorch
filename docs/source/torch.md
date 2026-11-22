@@ -840,6 +840,7 @@ False
     ravel
     relu_
     renorm
+    repeat
     repeat_interleave
     resize_as_
     resize_as_sparse_
